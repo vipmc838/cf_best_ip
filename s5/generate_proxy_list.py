@@ -528,8 +528,8 @@ class ProxyListScraper:
 
             for proxy in alive_proxies:
                 proxy_url = f"{proxy['protocol']}://{proxy['ip']}:{proxy['port']}"
-                message  += f"<code>{proxy_url}</code>\n"
-                message  += f"└ {proxy['location']}\n"
+                message  += f"{proxy['location']}\n"
+                message  += f"└ 🔗 <code>{proxy_url}</code>\n"
 
             url     = f"https://api.telegram.org/bot{self.tg_bot_token}/sendMessage"
             payload = {
